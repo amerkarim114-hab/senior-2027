@@ -279,6 +279,7 @@ ul{margin:0 0 .8em;padding-inline-start:1.2em}
 .why{
   background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;
   font-size:.9rem;color:var(--ink-2);border-inline-start:3px solid var(--teal);
+  white-space:pre-line;line-height:1.85;
 }
 .ans-line{font-size:.88rem;margin-top:6px}
 .ans-line b{font-weight:800}
