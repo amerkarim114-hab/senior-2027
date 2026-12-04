@@ -1,0 +1,16 @@
+{
+  "name": "Senior 2027 — بسطهالك",
+  "short_name": "Senior 2027",
+  "description": "امتحانات ومتابعة لثانوية عامة: فيزياء ورياضيات، امتحانات بوقت، مراجعة الأخطاء، تقدم وستريك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#5b4bdb",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
