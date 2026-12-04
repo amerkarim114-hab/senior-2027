@@ -1,5 +1,5 @@
 /* Senior 2027 — offline shell */
-const CACHE = 'senior2027-v2';
+const CACHE = 'senior2027-v3';
 const ASSETS = ['./', './index.html', './style.css', './units.js', './questions-physics.js', './questions-maths.js', './app.js', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
