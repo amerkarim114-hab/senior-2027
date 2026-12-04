@@ -149,24 +149,24 @@
     var exam = loadDraft();
     main.innerHTML =
       '<section class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">' +
+      '<div class="adm-head">' +
       '<h2 style="margin:0">امتحان جديد</h2>' +
-      '<button class="btn" id="lock" style="flex:0 0 auto">قفل</button></div>' +
-      '<label class="field">عنوان الامتحان<input id="et" placeholder="مثال: مراجعة الفصل الأول" value="' + esc(exam.t) + '"></label>' +
-      '<div style="display:flex;gap:10px">' +
-      '<label class="field" style="flex:1">المادة<select id="es"><option' + (exam.s === 'فيزياء' ? ' selected' : '') + '>فيزياء</option><option' + (exam.s === 'رياضيات' ? ' selected' : '') + '>رياضيات</option><option' + (exam.s !== 'فيزياء' && exam.s !== 'رياضيات' ? ' selected' : '') + '>عام</option></select></label>' +
-      '<label class="field" style="flex:1">المدة (دقايق)<input id="em" type="number" min="1" max="180" value="' + (exam.m || 12) + '"></label>' +
+      '<button class="btn" id="lock">قفل</button></div>' +
+      '<label class="adm-field"><span>عنوان الامتحان</span><input id="et" placeholder="مثال: مراجعة الفصل الأول" value="' + esc(exam.t) + '"></label>' +
+      '<div class="adm-row">' +
+      '<label class="adm-field"><span>المادة</span><select id="es"><option' + (exam.s === 'فيزياء' ? ' selected' : '') + '>فيزياء</option><option' + (exam.s === 'رياضيات' ? ' selected' : '') + '>رياضيات</option><option' + (exam.s !== 'فيزياء' && exam.s !== 'رياضيات' ? ' selected' : '') + '>عام</option></select></label>' +
+      '<label class="adm-field"><span>المدة (دقايق)</span><input id="em" type="number" min="1" max="180" value="' + (exam.m || 12) + '"></label>' +
       '</div>' +
       '<div id="qlist"></div>' +
-      '<button class="btn" id="addq" style="margin:8px 0 14px">+ ضيف سؤال</button>' +
-      '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button class="btn" id="addq" style="margin:6px 0 14px">+ ضيف سؤال</button>' +
+      '<div class="adm-actions">' +
       '<button class="btn primary" id="mk">اعمل رابط الامتحان</button>' +
       '<button class="btn" id="prev">تجربة الامتحان</button>' +
       '<button class="btn" id="clr">امسح الكل</button>' +
       '</div>' +
       '<div id="out"></div>' +
       '</section>' +
-      '<section class="card"><h3>تثبيت الموقع كتطبيق</h3><div id="installBox" class="muted">لو المتصفح بيدعم التثبيت هيظهر هنا زرار «ثبّت التطبيق». على الآيفون: زرار المشاركة ثم «إضافة إلى الشاشة الرئيسية».</div></section>';
+      '<section class="card"><h3>تثبيت الموقع كتطبيق</h3><div id="installBox" class="adm-note">لو المتصفح بيدعم التثبيت هيظهر هنا زرار «ثبّت التطبيق». على الآيفون: زرار المشاركة ثم «إضافة إلى الشاشة الرئيسية».</div></section>';
 
     function collect() {
       exam.t = $('#et').value.trim();
@@ -194,17 +194,17 @@
     function drawQs() {
       var box = $('#qlist');
       box.innerHTML = exam.q.map(function (q, i) {
-        return '<div class="card" style="box-shadow:none;border:1px solid rgba(0,0,0,.08);margin-bottom:10px">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
-          '<b>سؤال ' + (i + 1) + '</b>' +
-          '<button class="btn" data-del="' + i + '" style="flex:0 0 auto">حذف</button></div>' +
-          '<label class="field">نص السؤال<textarea data-q="' + i + '" rows="2" style="width:100%">' + esc(q.q) + '</textarea></label>' +
+        return '<div class="adm-q">' +
+          '<div class="adm-q-head"><b>سؤال ' + (i + 1) + '</b>' +
+          '<button class="btn" data-del="' + i + '">حذف</button></div>' +
+          '<label class="adm-field"><span>نص السؤال</span><textarea data-q="' + i + '" rows="2">' + esc(q.q) + '</textarea></label>' +
           q.o.map(function (o, j) {
-            return '<label class="field" style="display:flex;gap:8px;align-items:center">' +
-              '<input type="radio" name="a' + i + '" data-a="' + i + '" data-j="' + j + '"' + (q.a === j ? ' checked' : '') + '>' +
-              '<input data-o="' + i + '" data-j="' + j + '" value="' + esc(o) + '" placeholder="اختيار ' + (j + 1) + '" style="flex:1"></label>';
+            return '<div class="adm-opt">' +
+              '<input type="radio" name="a' + i + '" data-a="' + i + '" data-j="' + j + '"' + (q.a === j ? ' checked' : '') + ' title="الإجابة الصح">' +
+              '<input type="text" data-o="' + i + '" data-j="' + j + '" value="' + esc(o) + '" placeholder="اختيار ' + (j + 1) + '">' +
+              '</div>';
           }).join('') +
-          '<label class="field">الشرح<textarea data-w="' + i + '" rows="2" style="width:100%">' + esc(q.why) + '</textarea></label>' +
+          '<label class="adm-field"><span>الشرح</span><textarea data-w="' + i + '" rows="2">' + esc(q.why) + '</textarea></label>' +
           '</div>';
       }).join('') || '<p class="muted">مفيش أسئلة لسه. اضغط «+ ضيف سؤال».</p>';
 
@@ -240,8 +240,8 @@
         '<div class="card" style="box-shadow:none;border:1px solid rgba(0,0,0,.08)">' +
         '<h3 style="margin-top:0">الرابط جاهز</h3>' +
         '<p class="muted">' + exam.q.length + ' سؤال · ' + exam.m + ' دقيقة · طول الرابط ' + url.length + ' حرف</p>' +
-        '<textarea id="lnk" rows="3" style="width:100%" readonly>' + esc(url) + '</textarea>' +
-        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">' +
+        '<textarea id="lnk" class="adm-link" rows="3" readonly>' + esc(url) + '</textarea>' +
+        '<div class="adm-actions">' +
         '<button class="btn primary" id="cp">انسخ الرابط</button>' +
         '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">ابعته على واتساب</a>' +
         '</div>' +
@@ -295,7 +295,7 @@
         return '<div class="card" style="box-shadow:none;border:1px solid rgba(0,0,0,.08);margin-bottom:10px">' +
           '<p class="q-text" style="font-weight:700">' + (i + 1) + '. ' + esc(q.q) + '</p>' +
           q.o.map(function (o, j) {
-            return '<label style="display:flex;gap:8px;align-items:center;padding:6px 0">' +
+            return '<label class="adm-opt">' +
               '<input type="radio" name="sq' + i + '" data-i="' + i + '" data-j="' + j + '"' + (answers[i] === j ? ' checked' : '') + '>' +
               '<span>' + esc(o) + '</span></label>';
           }).join('') +
