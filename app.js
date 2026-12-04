@@ -380,6 +380,7 @@
         '<div><div class="unit-title">' + esc(u.name) + '</div>' +
         '<div class="unit-sub">' + (u.subject === 'maths' ? 'رياضيات' : 'فيزياء') + ' · ' + s.totalQ + ' سؤال</div></div>' +
       '</div>' +
+      (u.src ? '<a class="unit-sub" style="text-decoration:none" href="' + u.src.u + '" target="_blank" rel="noopener">📺 مبني على: ' + esc(u.src.t) + '</a>' : '') +
       '<div class="bar ' + bar + '"><i style="width:' + s.mastery + '%"></i></div>' +
       '<div class="unit-foot"><span class="best">أفضل نتيجة: <b>' + s.best + '%</b></span>' +
       '<button class="btn btn-sm btn-soft" data-unit="' + u.id + '">امتحان</button></div>' +
@@ -707,6 +708,7 @@
     return '<h1>بنك الأسئلة</h1><p class="muted">' + BANK.length + ' سؤال بالشرح — ذاكر أو راجع اللي غلطت فيه.</p>' +
       '<section class="section">' + tabs + '</section>' +
       '<section class="section"><div class="card">' +
+        (u.src ? '<div class="hint" style="margin-bottom:4px">📺 مبني على <a href="' + u.src.u + '" target="_blank" rel="noopener">' + esc(u.src.t) + '</a></div>' : '') +
         '<div class="row-between" style="margin-bottom:6px"><b>' + esc(u.name) + '</b>' +
         '<button class="btn btn-sm btn-soft" data-unit="' + u.id + '">امتحان</button></div>' +
         items +
