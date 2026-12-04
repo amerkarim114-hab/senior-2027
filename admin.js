@@ -99,10 +99,10 @@
       '<section class="card">' +
       '<h2>لوحة التحكم — أول مرة</h2>' +
       '<p class="muted">اختار كلمة سر للوحة التحكم. الكلمة بتتحفظ على الجهاز ده بس (مش بتتبعت لأي حد)، ومفيش استرجاع لو نسيتها غير إنك تصفّرها وتعمل واحدة جديدة.</p>' +
-      '<label class="field">كلمة السر<input type="password" id="p1" autocomplete="new-password" placeholder="8 حروف على الأقل"></label>' +
-      '<label class="field">تأكيد كلمة السر<input type="password" id="p2" autocomplete="new-password"></label>' +
+      '<label class="adm-field"><span>كلمة السر</span><input type="password" id="p1" autocomplete="new-password" placeholder="8 حروف على الأقل"></label>' +
+      '<label class="adm-field"><span>تأكيد كلمة السر</span><input type="password" id="p2" autocomplete="new-password"></label>' +
       '<p id="msg" class="muted"></p>' +
-      '<button class="btn primary" id="go">حفظ وفتح اللوحة</button>' +
+      '<div class="adm-actions"><button class="btn primary" id="go">حفظ وفتح اللوحة</button></div>' +
       '</section>';
     $('#go').onclick = function () {
       var a = $('#p1').value, b = $('#p2').value, msg = $('#msg');
@@ -123,9 +123,9 @@
       '<section class="card">' +
       '<h2>لوحة التحكم</h2>' +
       '<p class="muted">ادخل كلمة السر اللي عملتها على الجهاز ده.</p>' +
-      '<label class="field">كلمة السر<input type="password" id="p" autocomplete="current-password"></label>' +
+      '<label class="adm-field"><span>كلمة السر</span><input type="password" id="p" autocomplete="current-password"></label>' +
       '<p id="msg" class="muted"></p>' +
-      '<button class="btn primary" id="go">دخول</button>' +
+      '<div class="adm-actions"><button class="btn primary" id="go">دخول</button></div>' +
       '<p class="muted" style="margin-top:14px">نسيتها؟ <a href="#" id="reset">امسح الحماية وابدأ من جديد</a> (الجهاز ده بس).</p>' +
       '</section>';
     $('#go').onclick = function () {
