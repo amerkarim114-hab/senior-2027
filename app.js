@@ -1,5 +1,4 @@
-/* Senior 2027 — بسطهالك
-   App logic: exams, scoring, review, progress, streaks. All local. */
+/* Senior 2027 — platform logic: exams, scoring, review, progress, streaks. All local. */
 (function () {
   'use strict';
 
@@ -7,6 +6,14 @@
   var UNITS = window.UNITS || [];
   var BANK = window.BANK || [];
   var UNIT_BY_ID = {};
+  var TEACHERS = {
+    physics: { name: 'مستر محمد عبد المعبود ومستر محمد حمدان', links: [
+      { t: 'منصة مستر محمد عبد المعبود', u: 'https://abdelmaaboud.com/' },
+      { t: 'مراجعة الفصل الأول (يوتيوب)', u: 'https://www.youtube.com/watch?v=J4CtsurQ8EU' },
+      { t: 'موقع مستر محمد حمدان', u: 'https://mohamed-hemdan.com/' }
+    ]},
+    maths: { name: 'أسلوب مستر فتحي رمسيس', links: [] }
+  };
   UNITS.forEach(function (u) { UNIT_BY_ID[u.id] = u; });
 
   var DEFAULTS = {
@@ -261,6 +268,7 @@
     else if (route === 'result') { view = 'result'; main.innerHTML = viewResult(parts[1]); bindResult(parts[1]); }
     else if (route === 'progress') { view = 'progress'; main.innerHTML = viewProgress(); bindProgress(); }
     else if (route === 'bank') { view = 'bank'; main.innerHTML = viewBank(parts[1]); bindBank(); }
+    else if (route === 'method') { view = 'method'; main.innerHTML = viewMethod(); }
     else { location.hash = '#/'; return; }
     window.scrollTo(0, 0);
     updateHeader();
@@ -301,7 +309,7 @@
         '<div class="hero-top">' +
           '<div>' +
             '<h1>' + greet() + '، ' + name + ' 👋</h1>' +
-            '<p>Senior 2027 · بسطهالك — امتحانات، نتيجة فورية، ومتابعة يومية.</p>' +
+            '<p>Senior 2027 — امتحانات، نتيجة فورية، ومراجعة أخطاء بالشرح.</p>' +
           '</div>' +
           '<div class="ring" aria-label="هدف اليوم ' + pctGoal + '%">' +
             '<svg width="74" height="74" viewBox="0 0 74 74">' +
@@ -337,6 +345,11 @@
 
       (last ? '<section class="section"><div class="section-head"><h2>آخر امتحان</h2><a class="link" href="#/progress">كل النتائج</a></div>' +
         lastCard(last) + '</section>' : '') +
+
+      '<section class="section"><div class="card" style="background:var(--bg-soft)">' +
+        '<div class="row-between"><div><b>إزاي بنشرح؟</b>' +
+        '<div class="hint">القانون ← التعويض بالوحدات ← الناتج، وكل سؤال معاه شرحه خطوة بخطوة.</div></div>' +
+        '<a class="btn btn-sm btn-ghost" href="#/method">التفاصيل</a></div></div></section>' +
 
       '<section class="section">' +
         '<div class="section-head"><h2>الوحدات</h2><a class="link" href="#/exams">الامتحانات</a></div>' +
@@ -538,7 +551,8 @@
         '</div>' +
         '<div style="flex:1;min-width:180px">' +
           '<h1 style="font-size:1.15rem">' + esc(a.title) + '</h1>' +
-          '<p style="margin:0 0 8px;color:var(--ink-2)">' + msg + '</p>' +
+          '<p style="margin:0 0 6px;color:var(--ink-2)">' + msg + '</p>' +
+          '<p class="hint" style="margin:0 0 8px">الشرح على أسلوب: القانون ← التعويض بالوحدات ← الناتج</p>' +
           '<div class="row wrap" style="gap:6px">' +
             '<span class="pill pill-maths">صح ' + a.correct + '</span>' +
             '<span class="pill" style="background:var(--red-soft);color:var(--red)">غلط ' + a.wrong + '</span>' +
@@ -569,6 +583,28 @@
     if (ag) ag.onclick = function () {
       if (a.unit === 'mixed') startShamel(); else startUnit(a.unit);
     };
+  }
+
+  function viewMethod() {
+    var ph = TEACHERS.physics, ma = TEACHERS.maths;
+    function links(list) {
+      return list.map(function (l) {
+        return '<a class="pill pill-physics" style="text-decoration:none" href="' + l.u + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>';
+      }).join(' ');
+    }
+    return '<h1>إزاي بنشرح</h1>' +
+      '<p class="muted">الأسئلة مكتوبة من عندنا — مش منقولة من كتاب ولا مذكرة ولا فيديو مدفوع — ومكتوبة على أسلوب شرح المدرسين اللي بتتابعهم.</p>' +
+      '<section class="section"><div class="card">' +
+        '<h3>فيزياء</h3><p class="muted">' + esc(ph.name) + '</p><div class="row wrap">' + links(ph.links) + '</div>' +
+        '<div class="why" style="margin-top:12px">طريقة الشرح: نكتب القانون الرمزي الأول، بعدها التعويض بالوحدات، بعدها الناتج بالوحدة الصح، وفي الآخر ملاحظة سريعة على الحركة اللي بتتكرر في الامتحان.</div>' +
+      '</div></section>' +
+      '<section class="section"><div class="card">' +
+        '<h3>رياضيات</h3><p class="muted">' + esc(ma.name) + '</p>' +
+        '<div class="why" style="margin-top:12px">طريقة الشرح: نبدأ بالقاعدة أو المتطابقة، نشتغل خطوة خطوة من غير طفرة، ونوضح ليه اخترنا الخطوة دي، وبعدها الناتج النهائي.</div>' +
+      '</div></section>' +
+      '<section class="section"><div class="card card-flat" style="background:var(--bg-soft)">' +
+        '<b>ليه كده؟</b><div class="hint">عشان السؤال يبقى زي اللي في الحصة والامتحان: نفس ترتيب الخطوات ونفس اللغة، بس بمحتوى خاص بالمنصة.</div>' +
+      '</div></section>';
   }
 
   function viewProgress() {
