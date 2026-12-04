@@ -768,7 +768,7 @@
   function onboard() {
     modal('<div class="onboard"><h2>أهلاً بيك في Senior 2027</h2>' +
       '<p class="muted">اكتب اسمك (اختياري) واختار شعبتك، ونبدأ. كل حاجة بتتحفظ على جهازك.</p>' +
-      '<label class="field">اسمك<input type="text" id="obName" placeholder="مثال: Amer"></label>' +
+      '<label class="field">اسمك<input type="text" id="obName" placeholder="مثال: أحمد"></label>' +
       '<label class="field">شعبتك<select id="obTrack">' +
         '<option value="science">علمي علوم</option><option value="math">علمي رياضة</option><option value="other">أدبي / تاني</option>' +
       '</select></label>' +
