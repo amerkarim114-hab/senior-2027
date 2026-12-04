@@ -388,3 +388,4 @@ html[dir=rtl] .switch input:checked::after{transform:translateX(-18px)}
 .adm-actions .btn{flex:1 1 140px}
 .adm-link{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.12);font-family:ui-monospace,Menlo,monospace;font-size:.78rem;direction:ltr}
 .adm-note{font-size:.85rem;color:var(--ink-3)}
+.adm-field input[type=password]{direction:ltr;text-align:left}
