@@ -269,10 +269,12 @@
     else if (route === 'progress') { view = 'progress'; main.innerHTML = viewProgress(); bindProgress(); }
     else if (route === 'bank') { view = 'bank'; main.innerHTML = viewBank(parts[1]); bindBank(); }
     else if (route === 'method') { view = 'method'; main.innerHTML = viewMethod(); }
+    else if (route === 'admin') { view = 'admin'; main.innerHTML = ''; if (window.S27Admin) window.S27Admin.renderAdmin(main); else main.innerHTML = '<section class="card"><p class="muted">لوحة التحكم مش محمّلة.</p></section>'; }
+    else if (route === 'x') { view = 'x'; main.innerHTML = ''; if (window.S27Admin) window.S27Admin.renderShared(main, parts.slice(1).join('/')); }
     else { location.hash = '#/'; return; }
     window.scrollTo(0, 0);
     updateHeader();
-    if (!S.profile.onboarded) onboard();
+    if (!S.profile.onboarded && route !== 'x' && route !== 'admin') onboard();
   }
 
   function updateHeader() {
