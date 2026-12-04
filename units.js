@@ -1,6 +1,6 @@
 /* Senior 2027 — units (chapters) */
 window.UNITS = [
-  { id:'p1', subject:'physics', name:'التيار الكهربي وقانون أوم', short:'التيار وأوم' },
+  { id:'p1', subject:'physics', name:'التيار الكهربي وقانون أوم', short:'التيار وأوم', src:{ t:'مراجعة الفصل الأول — مستر محمد عبد المعبود', u:'https://www.youtube.com/watch?v=J4CtsurQ8EU' } },
   { id:'p2', subject:'physics', name:'التأثير المغناطيسي وأجهزة القياس', short:'المغناطيسية' },
   { id:'p3', subject:'physics', name:'الحث الكهرومغناطيسي', short:'الحث' },
   { id:'p4', subject:'physics', name:'دوائر التيار المتردد', short:'التيار المتردد' },
