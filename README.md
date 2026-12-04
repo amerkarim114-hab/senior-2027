@@ -54,4 +54,4 @@ python3 -m http.server 8000
 
 ## إعداد
 
-فريق Senior 2027
+Senior 2027 Team
