@@ -6,7 +6,6 @@
 
 ## الرابط
 
-- GitHub Pages: https://amerkarim114-hab.github.io/Senior-2027/
 - Vercel: https://senior-2027-zeta.vercel.app/
 
 ## المميزات
@@ -46,7 +45,7 @@ python3 -m http.server 8000
 
 ## أسلوب الأسئلة والشرح
 
-الأسئلة كلها مكتوبة من عندنا (مش منقولة من أي كتاب أو مذكرة أو فيديو مدفوع)، ومكتوبة على أسلوب شرح المدرسين اللي Amer بيتابعهم:
+الأسئلة كلها مكتوبة من عندنا (مش منقولة من أي كتاب أو مذكرة أو فيديو مدفوع)، ومكتوبة على أسلوب شرح المدرسين المعروفين في الثانوية العامة:
 
 - **الفيزياء**: مستر محمد عبد المعبود ومستر محمد حمدان — [منصة عبد المعبود](https://abdelmaaboud.com/) · [مراجعة الفصل الأول](https://www.youtube.com/watch?v=J4CtsurQ8EU) · [موقع مستر محمد حمدان](https://mohamed-hemdan.com/)
 - **الرياضيات**: أسلوب مستر فتحي رمسيس (خطوات الحل بالتفصيل).
@@ -55,4 +54,4 @@ python3 -m http.server 8000
 
 ## إعداد
 
-**Eng Amer Karim** — Senior 2027 · [eng-amer-karim.vercel.app](https://eng-amer-karim.vercel.app)
+فريق Senior 2027
