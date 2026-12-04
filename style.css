@@ -89,8 +89,8 @@ ul{margin:0 0 .8em;padding-inline-start:1.2em}
   box-shadow:0 6px 16px rgba(91,75,219,.35);
 }
 .brand-text{display:flex;flex-direction:column;line-height:1.15}
-.brand-text strong{font-size:1rem;font-weight:800;letter-spacing:.2px}
-.brand-text small{font-size:.68rem;color:var(--ink-3);font-weight:500}
+.brand-text strong{font-size:1rem;font-weight:800;letter-spacing:.2px;font-family:"Segoe UI",system-ui,-apple-system,Arial,"Tajawal",sans-serif}
+.brand-text small{font-size:.68rem;color:var(--ink-3);font-weight:500;font-family:"Segoe UI",system-ui,-apple-system,Arial,"Tajawal",sans-serif}
 .topbar-actions{display:flex;align-items:center;gap:6px}
 .chip{
   display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
