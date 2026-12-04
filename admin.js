@@ -43,7 +43,9 @@
   }
   function unpack(str) {
     var kind = str.charAt(0);
-    var bytes = unb64url(str.slice(1));
+    var bytes;
+    try { bytes = unb64url(str.slice(1)); }
+    catch (e) { return Promise.reject(new Error('badpayload')); }
     if (kind === 'z') {
       if (!window.DecompressionStream) return Promise.reject(new Error('decompress'));
       return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')))
@@ -161,6 +163,7 @@
       '<button class="btn" id="addq" style="margin:6px 0 14px">+ ضيف سؤال</button>' +
       '<div class="adm-actions">' +
       '<button class="btn primary" id="mk">اعمل رابط الامتحان</button>' +
+      '<button class="btn" id="pr">ابعت للموافقة</button>' +
       '<button class="btn" id="prev">تجربة الامتحان</button>' +
       '<button class="btn" id="clr">امسح الكل</button>' +
       '</div>' +
@@ -185,6 +188,7 @@
       exam.q = []; collect(); drawQs();
     };
     $('#mk').onclick = function () { makeLink(collect()); };
+    $('#pr').onclick = function () { makeProposal(collect()); };
     $('#prev').onclick = function () {
       var e = collect();
       if (!e.q.length) { alert('ضيف سؤال واحد على الأقل.'); return; }
@@ -255,6 +259,97 @@
       };
     }).catch(function () {
       out.innerHTML = '<p class="muted">حصلت مشكلة في تجهيز الرابط. جرّب تقلّل عدد الأسئلة.</p>';
+    });
+  }
+
+  function makeProposal(exam) {
+    var out = $('#out');
+    if (!exam.q.length) { alert('ضيف سؤال واحد على الأقل.'); return; }
+    if (!exam.t) { alert('اكتب عنوان للامتحان.'); return; }
+    out.innerHTML = '<p class="muted">بنجهز رابط المقترح…</p>';
+    pack({ r: 1, at: Date.now(), e: exam }).then(function (payload) {
+      var url = location.origin + location.pathname + '#/r/' + payload;
+      var wa = 'https://wa.me/?text=' + encodeURIComponent('مقترح امتحان على Senior 2027 — محتاج موافقتك قبل ما ينزل:\n' + exam.t + '\n' + url);
+      out.innerHTML =
+        '<div class="card" style="box-shadow:none;border:1px solid rgba(0,0,0,.08)">' +
+        '<h3 style="margin-top:0">رابط المقترح جاهز</h3>' +
+        '<p class="muted">' + exam.q.length + ' سؤال · ' + exam.m + ' دقيقة · مايتنشرش غير لما التاني يوافق.</p>' +
+        '<textarea id="lnk" class="adm-link" rows="3" readonly>' + esc(url) + '</textarea>' +
+        '<div class="adm-actions">' +
+        '<button class="btn primary" id="cp">انسخ الرابط</button>' +
+        '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">ابعته على واتساب</a>' +
+        '</div>' +
+        '<p class="adm-note" style="margin-top:10px">اللي يفتح الرابط يشوف الامتحان كله بالإجابات والشرح، ويوافق أو يرفض. الموافقة بتطلع رابط الامتحان النهائي اللي يتبعت للطلاب.</p>' +
+        '</div>';
+      $('#cp').onclick = function () {
+        var ta = $('#lnk');
+        ta.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { $('#cp').textContent = 'اتنسخ ✓'; });
+        else document.execCommand('copy');
+      };
+    }).catch(function () {
+      out.innerHTML = '<p class="muted">حصلت مشكلة في تجهيز المقترح.</p>';
+    });
+  }
+
+  function renderReview(main, payload) {
+    main.innerHTML = '<section class="card"><p class="muted">بنجهز المقترح…</p></section>';
+    unpack(payload).then(function (obj) {
+      if (!obj || !obj.r || !obj.e || !Array.isArray(obj.e.q) || !obj.e.q.length) throw new Error('bad');
+      var exam = obj.e;
+      var when = obj.at ? new Date(obj.at).toLocaleString('ar-EG') : '';
+      var rows = exam.q.map(function (q, i) {
+        return '<div class="card" style="box-shadow:none;border:1px solid rgba(0,0,0,.08);margin-bottom:10px">' +
+          '<p class="q-text" style="font-weight:700;margin-bottom:6px">' + (i + 1) + '. ' + esc(q.q) + '</p>' +
+          q.o.map(function (o, j) {
+            var right = (j === q.a);
+            return '<p class="adm-opt" style="margin:4px 0' + (right ? ';font-weight:800' : '') + '">' +
+              (right ? '✓ ' : '• ') + esc(o) + '</p>';
+          }).join('') +
+          (q.why ? '<p class="adm-note" style="margin-top:6px">الشرح: ' + esc(q.why) + '</p>' : '') +
+          '</div>';
+      }).join('');
+      main.innerHTML =
+        '<section class="card">' +
+        '<h2>مقترح امتحان — محتاج موافقة</h2>' +
+        '<p class="muted">' + esc(exam.t || '') + ' · ' + esc(exam.s || '') + ' · ' + exam.q.length + ' سؤال · ' + (exam.m || 12) + ' دقيقة' + (when ? ' · اتعمل ' + esc(when) : '') + '</p>' +
+        '<p class="muted">راجع الأسئلة والإجابات (المظللة بـ ✓) قبل ما توافق.</p>' +
+        '<div id="rvqs">' + rows + '</div>' +
+        '<div class="adm-actions">' +
+        '<button class="btn primary" id="ok">موافقة</button>' +
+        '<button class="btn" id="no">رفض</button>' +
+        '</div>' +
+        '<div id="rvout"></div>' +
+        '</section>';
+      $('#no').onclick = function () {
+        $('#rvout').innerHTML = '<p class="muted" style="margin-top:12px">اترفض. بلّغ التاني إنه يعدّل ويبعت تاني.</p>';
+      };
+      $('#ok').onclick = function () {
+        $('#rvout').innerHTML = '<p class="muted" style="margin-top:12px">بنجهز الرابط…</p>';
+        pack(exam).then(function (p2) {
+          var url = location.origin + location.pathname + '#/x/' + p2;
+          var wa = 'https://wa.me/?text=' + encodeURIComponent(exam.t + '\n' + url);
+          $('#rvout').innerHTML =
+            '<div class="card" style="box-shadow:none;border:1px solid rgba(0,0,0,.08);margin-top:12px">' +
+            '<h3 style="margin-top:0">اتوافق عليه</h3>' +
+            '<p class="muted">ده رابط الامتحان النهائي اللي يتبعت للطلاب.</p>' +
+            '<textarea id="lnk2" class="adm-link" rows="3" readonly>' + esc(url) + '</textarea>' +
+            '<div class="adm-actions">' +
+            '<button class="btn primary" id="cp2">انسخ الرابط</button>' +
+            '<a class="btn" href="' + wa + '" target="_blank" rel="noopener">ابعته على واتساب</a>' +
+            '</div>' +
+            '<p class="adm-note" style="margin-top:10px">ملاحظة: الموافقة بتطلع الرابط بس. عشان الامتحان يظهر جوه الموقع لكل الطلاب، لازم مخزن مشترك، وده لسه محتاج قرار.</p>' +
+            '</div>';
+          $('#cp2').onclick = function () {
+            var ta = $('#lnk2');
+            ta.select();
+            if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { $('#cp2').textContent = 'اتنسخ ✓'; });
+            else document.execCommand('copy');
+          };
+        });
+      };
+    }).catch(function () {
+      main.innerHTML = '<section class="card"><h2>الرابط مش مظبوط</h2><p class="muted">يمكن الرابط اتقطع وقت الإرسال. اطلب من صاحبه يبعته تاني.</p><p><a class="btn" href="#/">الرئيسية</a></p></section>';
     });
   }
 
@@ -362,5 +457,5 @@
     };
   }
 
-  window.S27Admin = { renderAdmin: renderAdmin, renderShared: renderShared, pack: pack, unpack: unpack };
+  window.S27Admin = { renderAdmin: renderAdmin, renderShared: renderShared, renderReview: renderReview, pack: pack, unpack: unpack };
 })();
