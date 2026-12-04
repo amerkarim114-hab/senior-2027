@@ -368,3 +368,23 @@ html[dir=rtl] .switch input:checked::after{transform:translateX(-18px)}
 .onboard{padding:22px}
 .onboard h2{font-size:1.3rem}
 .kbd{background:var(--bg-soft);border-radius:6px;padding:1px 6px;font-size:.8rem;font-weight:700}
+
+/* ---------- لوحة التحكم ---------- */
+.adm-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.adm-field{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.adm-field>span{font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.adm-field input,.adm-field select,.adm-field textarea{
+  width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.12);
+  background:var(--bg);color:var(--ink);font-family:inherit;font-size:.95rem;
+}
+.adm-row{display:flex;gap:10px;flex-wrap:wrap}
+.adm-row>*{flex:1 1 160px}
+.adm-q{border:1px solid rgba(0,0,0,.10);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--card)}
+.adm-q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.adm-opt{display:flex;align-items:center;gap:10px;margin:8px 0}
+.adm-opt input[type=radio]{flex:0 0 auto;width:18px;height:18px}
+.adm-opt input[type=text]{flex:1 1 auto;width:auto}
+.adm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.adm-actions .btn{flex:1 1 140px}
+.adm-link{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.12);font-family:ui-monospace,Menlo,monospace;font-size:.78rem;direction:ltr}
+.adm-note{font-size:.85rem;color:var(--ink-3)}
