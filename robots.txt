@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://senior-2027.vercel.app/sitemap.xml
+Sitemap: https://senior-2027-zeta.vercel.app/sitemap.xml
